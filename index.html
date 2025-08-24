@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Temperature converter</h2>
+
+    <label for="degrees">Degrees</label>
+    <input type="number" id="degrees" placeholder="Enter ">
+
+    <label for="type">Type</label>
+    <select id="type">
+      <option value="Fahrenheit">Fahrenheit</option>
+      <option value="Celsius">Celsius</option>
+    </select>
+
+    <label for="result">Result</label>
+    <input type="text" id="result" readonly>
+
+    <button id="convertBtn">Convert</button>
+  </div>
+
+  <script>
+    const degreesInput = document.getElementById('degrees');
+    const typeSelect = document.getElementById('type');
+    const resultInput = document.getElementById('result');
+    const convertBtn = document.getElementById('convertBtn');
+
+    convertBtn.addEventListener('click', () => {
+      let degrees = parseFloat(degreesInput.value);
+      let type = typeSelect.value;
+      let result = '';
+
+      if (isNaN(degrees)) {
+        result = "Please enter a valid number";
+      } else {
+        if (type === "Fahrenheit") {
+          result = ((degrees - 32) * 5/9).toFixed(4) + " °C";
+        } else {
+          result = ((degrees * 9/5) + 32).toFixed(2) + " °F";
+        }
+      }
+
+      resultInput.value = result;
+    });
+  </script>
+</body>
+</html>
